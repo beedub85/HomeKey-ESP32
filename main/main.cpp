@@ -79,8 +79,7 @@ std::function<void(int)> lambda = [](int status) {
     uint8_t mac[6];
     esp_read_mac(mac, ESP_MAC_BT);
     const std::string macStr = fmt::format("HK_{:02X}{:02X}{:02X}{:02X}", mac[2], mac[3], mac[4], mac[5]);
-    auto misc = configManager.getConfig<espConfig::misc_config_t>();
-    WiFi.softAP(macStr.c_str(), misc.accessPointPassword.c_str(), 11, false, 2, false, WIFI_AUTH_WPA2_WPA3_PSK, WIFI_CIPHER_TYPE_AES_CMAC128); 
+    WiFi.softAP(macStr.c_str(), AP_PASSWORD, 11, false, 2, false, WIFI_AUTH_WPA2_PSK, WIFI_CIPHER_TYPE_CCMP); 
     start_captive_portal();
     webServerManager.begin();
     while(true){
