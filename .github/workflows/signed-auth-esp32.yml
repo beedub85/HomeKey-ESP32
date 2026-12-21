@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/signed-mqtt-auth
+      - feature/signed-mqtt-auth-upstream
   workflow_dispatch:
 
 permissions:
